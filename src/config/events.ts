@@ -21,6 +21,7 @@ const recapAlts = {
   14: { de: 'Darshan Vaghani stellt Pagyz im Haus der Innovation vor.', en: 'Darshan Vaghani introduces Pagyz at Haus der Innovation.' },
   15: { de: 'Eine Teilnehmerin betrachtet die Lösungsideen an der Pinnwand.', en: 'A participant reviews ideas on the workshop board.' },
   16: { de: 'Ein Teilnehmer erläutert der Gruppe den Lösungsansatz seines Teams.', en: 'A participant explains his team’s approach to the group.' },
+  17: { de: 'Ein Team diskutiert am Tisch vor offenen Laptops. Im Hintergrund arbeitet ein Teilnehmer an der Pinnwand.', en: 'A team discusses ideas around a table with open laptops while a participant works at the pinboard behind them.' },
 };
 
 type RecapImage = { alt: { de: string; en: string }; src: string; thumbnail?: string; cardSrc?: string; cardSrcSet?: string; width: number; height: number; objectPosition?: string };
@@ -83,7 +84,8 @@ export type SiteEvent = {
 const datasecImages = ([9, 10, 11, 12] as const).map((id) => recapImage(id, 1600, 1067));
 
 // The text-free photo areas in the Pagyz carousel are 1080 pixels wide.
-const pagyzImages: RecapImage[] = ([13, 14, 15, 16] as const).map((id) => {
+const pagyzImages: RecapImage[] = ([17, 13, 14, 15, 16] as const).map((id) => {
+  if (id === 17) return recapImage(id, 1600, 1067, 'center');
   const base = `${import.meta.env.BASE_URL}assets/event-overview/${id}`;
   return {
     alt: recapAlts[id],

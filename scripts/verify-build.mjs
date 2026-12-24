@@ -75,8 +75,8 @@ assert(datasec.includes("status: 'past'") && datasec.includes("registrationStatu
 assert(!datasec.includes('registrationUrl') && !bundleText.includes('1FAIpQLSdGb2jQBTbB1_1J6jLhGs4d5zf-JqoNhYN7VfxYJKuSOWKIjA'), 'Expired DATASEC registration found');
 assert(bundleText.includes('The Silicon Valley Mindset') && bundleText.includes('https://lnkd.in/p/e5S9JWa4'), 'DATASEC recap or aftermovie missing');
 assert(bundleText.includes('Darshan Vaghani') && bundleText.includes('https://www.linkedin.com/feed/update/urn:li:activity:7535061469223337984/'), 'Pagyz recap or aftermovie missing');
-for (const photo of [9, 10, 11, 12, 13, 14, 15, 16]) {
-  const widths = photo <= 12 ? [480, 960, 1600] : [480, 1080];
+for (const photo of [9, 10, 11, 12, 13, 14, 15, 16, 17]) {
+  const widths = photo >= 13 && photo <= 16 ? [480, 1080] : [480, 960, 1600];
   for (const width of widths) {
     await access(resolve('dist/assets/event-overview', `${photo}-${width}.webp`));
   }
