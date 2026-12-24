@@ -17,6 +17,10 @@ const recapAlts = {
   10: { de: 'Mehrere Gäste in den vorderen Reihen melden sich während des Tech Talks.', en: 'Guests in the front rows raise their hands during the tech talk.' },
   11: { de: 'Zwei Teilnehmerinnen unterhalten sich nach dem Vortrag im Haus der Innovation.', en: 'Two attendees talk after the presentation at Haus der Innovation.' },
   12: { de: 'Tobias Wilsmann und zwei Mitglieder des TMP-Teams vor dem Banner von Tech Meets Problems.', en: 'Tobias Wilsmann and two TMP team members in front of the Tech Meets Problems banner.' },
+  13: { de: 'Darshan Vaghani zwischen zwei Mitgliedern des TMP-Teams vor dem Community-Banner.', en: 'Darshan Vaghani with two TMP team members in front of the community banner.' },
+  14: { de: 'Darshan Vaghani stellt Pagyz im Haus der Innovation vor.', en: 'Darshan Vaghani introduces Pagyz at Haus der Innovation.' },
+  15: { de: 'Eine Teilnehmerin betrachtet die Lösungsideen an der Pinnwand.', en: 'A participant reviews ideas on the workshop board.' },
+  16: { de: 'Ein Teilnehmer erläutert der Gruppe den Lösungsansatz seines Teams.', en: 'A participant explains his team’s approach to the group.' },
 };
 
 type RecapImage = { alt: { de: string; en: string }; src: string; thumbnail?: string; cardSrc?: string; cardSrcSet?: string; width: number; height: number; objectPosition?: string };
@@ -77,6 +81,18 @@ export type SiteEvent = {
 };
 
 const datasecImages = ([9, 10, 11, 12] as const).map((id) => recapImage(id, 1600, 1067));
+
+// The text-free photo areas in the Pagyz carousel are 1080 pixels wide.
+const pagyzImages: RecapImage[] = ([13, 14, 15, 16] as const).map((id) => {
+  const base = `${import.meta.env.BASE_URL}assets/event-overview/${id}`;
+  return {
+    alt: recapAlts[id],
+    src: `${base}-1080.webp`,
+    cardSrc: `${base}-480.webp`,
+    cardSrcSet: `${base}-480.webp 480w, ${base}-1080.webp 1080w`,
+    width: 1080, height: 674,
+  };
+});
 
 export const EVENTS: SiteEvent[] = [
   {
@@ -175,8 +191,9 @@ export const EVENTS: SiteEvent[] = [
     status: 'past',
     titleDe: 'Pizza & Prototypes × Pagyz',
     titleEn: 'Pizza & Prototypes × Pagyz',
-    subtitleDe: 'Kostenlos · Echte Probleme. Kleine Teams. Gemeinsam etwas entwickeln.',
-    subtitleEn: 'Free admission · Real problems. Small teams. Hands-on building.',
+    subtitleDe: 'KI für die wissenschaftliche Literaturrecherche',
+    subtitleEn: 'AI for academic literature searches',
+    speaker: 'Darshan Vaghani',
     date: '2026-11-18',
     startTime: '17:30',
     endTime: '20:30',
@@ -186,10 +203,16 @@ export const EVENTS: SiteEvent[] = [
     eventTypeEn: 'Workshop · Free pizza & drinks',
     language: 'EN',
     capacity: 30,
-    image: ASSETS.event.roomAlternative,
+    image: pagyzImages[0].src,
     registrationStatus: 'closed',
-    descriptionDe: 'Gemeinsam mit Pagyz, einem KI-Startup für intelligentere wissenschaftliche Recherche, arbeiten wir an sechs echten Herausforderungen aus KI, Software und UX. In kleinen Teams entwickeln wir Ideen, Workflows, Mockups oder erste Prototypen. Willkommen sind Menschen aus Informatik, KI, Design, HCI/UX, Produktentwicklung und Business.',
-    descriptionEn: 'Join us for a hands-on workshop with Pagyz, an AI startup building smarter tools for scientific research. Choose from six real challenges in AI, software and UX and develop ideas, workflows, mockups or first prototypes in small teams. Open to developers, designers, students and business-minded problem-solvers.',
+    descriptionDe: 'Beim zweiten Pizza & Prototypes in Siegen stellte Darshan Vaghani die Rechercheplattform Pagyz vor. Anschließend diskutierten die Teams ihre Prototypen mit ihm.',
+    descriptionEn: 'At the second Pizza & Prototypes in Siegen, Darshan Vaghani introduced the research platform Pagyz. The teams then discussed their prototypes with him.',
+    recap: {
+      images: pagyzImages,
+      aftermovie: 'https://www.linkedin.com/feed/update/urn:li:activity:7535061469223337984/',
+      summaryDe: 'Die Teams entwickelten Prototypen für die Literaturrecherche mit KI. Eine Idee war, passende Studien aus anderen Fachgebieten zu finden.',
+      summaryEn: 'Teams built prototypes for AI-assisted literature searches. One idea was to help researchers find relevant studies in other fields.',
+    },
   },
 ];
 
