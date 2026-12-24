@@ -70,6 +70,15 @@ assert(augustEvent.includes("registrationStatus: 'closed'"), 'August event regis
 assert(!augustEvent.includes('registrationUrl'), 'Past August event still has an active registration URL');
 assert(augustEvent.includes("speaker: 'Sebastian Klietsch'"), 'Completed August event speaker is missing');
 assert(augustEvent.includes("startTime: '18:00'"), 'August event start time is missing');
+const datasec = eventsSource.match(/slug: 'tech-talks-datasec-2026',[\s\S]*?\n  \},/)?.[0] ?? '';
+assert(datasec.includes("status: 'past'") && datasec.includes("registrationStatus: 'closed'"), 'DATASEC must remain archived');
+assert(!datasec.includes('registrationUrl') && !bundleText.includes('1FAIpQLSdGb2jQBTbB1_1J6jLhGs4d5zf-JqoNhYN7VfxYJKuSOWKIjA'), 'Expired DATASEC registration found');
+assert(bundleText.includes('The Silicon Valley Mindset') && bundleText.includes('https://lnkd.in/p/e5S9JWa4'), 'DATASEC recap or aftermovie missing');
+for (const photo of [9, 10, 11, 12]) {
+  for (const width of [480, 960, 1600]) {
+    await access(resolve('dist/assets/event-overview', `${photo}-${width}.webp`));
+  }
+}
 assert(!appSource.includes('PreviewNotice'), 'Community preview notice is still rendered');
 assert(!companySource.includes('PreviewNotice'), 'Company preview notice is still rendered');
 assert(!sharedSectionsSource.includes('preview-notice'), 'Preview notice component is still present');

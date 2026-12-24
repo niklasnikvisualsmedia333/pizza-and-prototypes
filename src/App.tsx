@@ -29,7 +29,7 @@ import { EventOverview } from './components/media/EventOverview';
 import { SiteFooter as SharedSiteFooter } from './components/layout/SiteFooter';
 import { SiteHeader } from './components/layout/SiteHeader';
 import { ASSETS as REFRESH_ASSETS, EVENT_MEDIA } from './config/assets';
-import { PAST_EVENTS, UPCOMING_EVENTS } from './config/events';
+import { UPCOMING_EVENTS } from './config/events';
 import { SITE } from './config/site';
 import { communityContent } from './content/community';
 import { persistLanguage, withLanguage } from './lib/language';
@@ -1081,7 +1081,9 @@ function App() {
       <LatestEvent content={refresh} lang={lang} />
       <CommunityBenefits content={refresh} />
       <SessionProcess content={refresh} />
-      <EventOverview page="community" lang={lang} />
+      <div id={UPCOMING_EVENTS.length ? undefined : 'latest-event'}>
+        <EventOverview page="community" lang={lang} />
+      </div>
       <div id="community-signup">
         <Registration
           t={t}
@@ -1194,12 +1196,11 @@ function LatestEvent({
   content: typeof communityContent.en;
   lang: Lang;
 }) {
-  const event = UPCOMING_EVENTS[0] ?? PAST_EVENTS[0];
+  const event = UPCOMING_EVENTS[0];
   if (!event) {
     return null;
   }
 
-  const isUpcoming = event.status === 'upcoming';
   const registrationLabels = {
     open: content.eventOpenLabel,
     waitlist: content.eventWaitlistLabel,
@@ -1207,7 +1208,6 @@ function LatestEvent({
     closed: content.eventClosedLabel,
   };
   const directRegistrationUrl =
-    isUpcoming &&
     (event.registrationStatus === 'open' || event.registrationStatus === 'waitlist')
       ? event.registrationUrl
       : undefined;
@@ -1223,7 +1223,7 @@ function LatestEvent({
       <div className="site-shell latest-event-card">
         <div>
           <p className="section-eyebrow">{content.eventEyebrow}</p>
-          <span className="event-status">{isUpcoming ? content.eventUpcomingLabel : content.eventPastLabel}</span>
+          <span className="event-status">{content.eventUpcomingLabel}</span>
           <h2>{lang === 'de' ? event.titleDe : event.titleEn}</h2>
           <p>{lang === 'de' ? event.subtitleDe : event.subtitleEn}</p>
         </div>
@@ -1235,12 +1235,10 @@ function LatestEvent({
           {!event.speaker && !(event.startTime || event.location) && <div><dt>{event.language}</dt><dd>{registrationLabels[event.registrationStatus]}</dd></div>}
         </dl>
         <div className="event-followup">
-          <p>{isUpcoming ? (lang === 'de' ? event.descriptionDe : event.descriptionEn) : content.eventFallbackText}</p>
-          {isUpcoming && (
-            <p className="event-registration-note">
-              {directRegistrationUrl ? (lang === 'de' ? event.registrationNoteDe : event.registrationNoteEn) ?? content.eventRegistrationDirectNote : content.eventRegistrationNote}
-            </p>
-          )}
+          <p>{lang === 'de' ? event.descriptionDe : event.descriptionEn}</p>
+          <p className="event-registration-note">
+            {directRegistrationUrl ? (lang === 'de' ? event.registrationNoteDe : event.registrationNoteEn) ?? content.eventRegistrationDirectNote : content.eventRegistrationNote}
+          </p>
           <div className="event-actions">
             {directRegistrationUrl && (
               <a

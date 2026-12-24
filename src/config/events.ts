@@ -4,15 +4,39 @@ import { SITE } from './site';
 export type EventStatus = 'past' | 'upcoming' | 'draft';
 export type RegistrationStatus = 'closed' | 'open' | 'waitlist' | 'sold_out';
 
-type RecapImage = { src: string; thumbnail?: string; cardSrc?: string; cardSrcSet?: string; width: number; height: number; objectPosition?: string };
-const recapImage = (index: number, width = 2048, height = 1365, objectPosition?: string): RecapImage => ({
+const recapAlts = {
+  1: { de: 'Ein Teilnehmer erklärt seine Idee vor einem Board mit Notizzetteln.', en: 'A participant explains his idea in front of a board covered in sticky notes.' },
+  2: { de: 'Sebastian Klietsch spricht vor dem Publikum neben einem TMP-Banner.', en: 'Sebastian Klietsch addresses the audience beside a TMP banner.' },
+  3: { de: 'Sebastian Klietsch mit Mikrofon vor der Projektionswand.', en: 'Sebastian Klietsch holding a microphone in front of the projection screen.' },
+  4: { de: 'Teilnehmende im Gespräch mit Sebastian Klietsch.', en: 'Attendees talking with Sebastian Klietsch.' },
+  5: { de: 'Niklas Wölfl zeigt auf eine Folie neben dem Startpunkt57-Banner.', en: 'Niklas Wölfl points to a slide beside the Startpunkt57 banner.' },
+  6: { de: 'Blick aus dem Publikum auf Niklas Wölfl und seine Präsentation.', en: 'View of Niklas Wölfl and his slides from the audience.' },
+  7: { de: 'Teilnehmende verfolgen den Tech Talk von ihren Sitzplätzen aus.', en: 'Attendees seated in rows listening to the tech talk.' },
+  8: { de: 'Drei Teilnehmer im Gespräch nach dem Vortrag.', en: 'Three attendees chatting after the talk.' },
+  9: { de: 'Tobias Wilsmann blickt ins Publikum und gestikuliert beim Tech Talk in Siegen.', en: 'Tobias Wilsmann looks towards the audience and gestures during the tech talk in Siegen.' },
+  10: { de: 'Mehrere Gäste in den vorderen Reihen melden sich während des Tech Talks.', en: 'Guests in the front rows raise their hands during the tech talk.' },
+  11: { de: 'Zwei Teilnehmerinnen unterhalten sich nach dem Vortrag im Haus der Innovation.', en: 'Two attendees talk after the presentation at Haus der Innovation.' },
+  12: { de: 'Tobias Wilsmann und zwei Mitglieder des TMP-Teams vor dem Banner von Tech Meets Problems.', en: 'Tobias Wilsmann and two TMP team members in front of the Tech Meets Problems banner.' },
+};
+
+type RecapImage = { alt: { de: string; en: string }; src: string; thumbnail?: string; cardSrc?: string; cardSrcSet?: string; width: number; height: number; objectPosition?: string };
+const recapImage = (index: keyof typeof recapAlts, width = 2048, height = 1365, objectPosition = 'center 25%'): RecapImage => ({
+  alt: recapAlts[index],
   src: `${import.meta.env.BASE_URL}assets/event-overview/${index}-1600.webp`,
   thumbnail: `${import.meta.env.BASE_URL}assets/event-overview/${index}-480.webp`,
   cardSrc: `${import.meta.env.BASE_URL}assets/event-overview/${index === 2 ? '2-card-960' : `${index}-960`}.webp`,
   cardSrcSet: index === 2 ? undefined : `${import.meta.env.BASE_URL}assets/event-overview/${index}-480.webp 480w, ${import.meta.env.BASE_URL}assets/event-overview/${index}-960.webp 960w, ${import.meta.env.BASE_URL}assets/event-overview/${index}-1600.webp 1600w`,
   width, height, objectPosition,
 });
-const existingRecapImages = [EVENT_MEDIA.roomAlternative, EVENT_MEDIA.builderDiscussion, EVENT_MEDIA.codeCloseup, EVENT_MEDIA.presenterProjector, EVENT_MEDIA.demo].map((image) => ({
+const existingRecapImages = [
+  { image: EVENT_MEDIA.roomAlternative, de: 'Teams arbeiten an mehreren Tischen im Veranstaltungsraum.', en: 'Teams working around tables in the event space.' },
+  { image: EVENT_MEDIA.builderDiscussion, de: 'Ein Team bespricht seinen Entwurf am Laptop.', en: 'A team discussing their design around a laptop.' },
+  { image: EVENT_MEDIA.codeCloseup, de: 'Code auf dem Laptop eines Teilnehmers.', en: 'Code on a participant’s laptop.' },
+  { image: EVENT_MEDIA.presenterProjector, de: 'Ein Teilnehmer zeigt auf die projizierte Präsentation.', en: 'A participant pointing at a projected slide.' },
+  { image: EVENT_MEDIA.demo, de: 'Ein Teilnehmer stellt die Ergebnisse seines Teams am Board vor.', en: 'A participant presents his team’s work at the board.' },
+].map(({ image, de, en }) => ({
+  alt: { de, en },
+  objectPosition: image === EVENT_MEDIA.builderDiscussion ? 'center top' : 'center',
   src: image.large ?? image.src,
   thumbnail: image.thumbnail,
   cardSrc: image.width < image.height ? image.large : image.medium,
@@ -52,23 +76,30 @@ export type SiteEvent = {
   descriptionEn: string;
 };
 
+const datasecImages = ([9, 10, 11, 12] as const).map((id) => recapImage(id, 1600, 1067));
+
 export const EVENTS: SiteEvent[] = [
   {
-    slug: 'tech-talks-datasec-2026', status: 'upcoming',
-    titleDe: 'Tech Talks by TMP × DATASEC', titleEn: 'Tech Talks by TMP × DATASEC',
-    subtitleDe: 'KI, Innovation und Automatisierung in der Praxis', subtitleEn: 'AI, innovation and automation in practice',
+    slug: 'tech-talks-datasec-2026',
+    status: 'past',
+    titleDe: 'The Silicon Valley Mindset', titleEn: 'The Silicon Valley Mindset',
+    subtitleDe: 'Tech Talk #3 × DATASEC', subtitleEn: 'Tech Talk #3 × DATASEC',
     date: '2026-12-03', startTime: '17:00', endTime: '19:00',
     location: 'Haus der Innovation / Startpunkt57',
     address: 'Sandstraße 26, 57072 Siegen',
-    speaker: 'Tobias Wilsmann · Managing Director & CTO, DATASEC',
+    speaker: 'Tobias Wilsmann',
+    company: { name: 'DATASEC', url: 'https://datasec.de/' },
     eventTypeDe: 'Tech Talk · auf Englisch', eventTypeEn: 'Tech Talk · in English', language: 'EN',
-    image: ASSETS.event.roomAlternative, registrationStatus: 'open',
-    registrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdGb2jQBTbB1_1J6jLhGs4d5zf-JqoNhYN7VfxYJKuSOWKIjA/viewform',
-    registrationNoteDe: 'Die Plätze sind begrenzt und werden nach Reihenfolge der Anmeldung vergeben. Sichere dir frühzeitig deinen Platz.',
-    registrationNoteEn: 'Limited spots available. First come, first served. Register early to secure your spot.',
-    registrationCtaDe: 'Zum Tech Talk anmelden', registrationCtaEn: 'Register for the Tech Talk',
-    descriptionDe: 'Tobias Wilsmann zeigt, wie DATASEC KI und Innovation für die Automatisierung realer Geschäftsprozesse einsetzt. Lerne einen potenziellen Arbeitgeber und seine Geschäftsführung kennen und erfahre mehr über den gemeinsam geplanten Hackathon 2027.',
-    descriptionEn: 'Tobias Wilsmann shares how DATASEC uses AI and innovation to automate real business processes. Meet a potential employer and its executive leadership, and learn about our planned joint hackathon in 2027.',
+    image: datasecImages[0].src,
+    registrationStatus: 'closed',
+    descriptionDe: 'Tobias Wilsmann sprach im Haus der Innovation in Siegen über seine Erfahrungen im Silicon Valley und den Wandel der Softwareentwicklung.',
+    descriptionEn: 'At Haus der Innovation in Siegen, Tobias Wilsmann shared what he learned in Silicon Valley and how software development is changing.',
+    recap: {
+      images: datasecImages,
+      aftermovie: 'https://lnkd.in/p/e5S9JWa4',
+      summaryDe: 'Was macht ein gutes Softwareteam aus? In Siegen erzählte Tobias Wilsmann, was er aus dem Silicon Valley mitgenommen hat.',
+      summaryEn: 'What makes a software team work well? In Siegen, Tobias Wilsmann shared lessons from his time in Silicon Valley.',
+    },
   },
   {
     slug: 'pizza-and-prototypes-2026',
@@ -94,7 +125,7 @@ export const EVENTS: SiteEvent[] = [
   },
   {
     slug: 'ai-in-software-development-2026',
-    recap: { images: [recapImage(2, 1365, 2048, 'center 25%'), recapImage(3), recapImage(4)], aftermovie: 'https://de.linkedin.com/posts/niklas-bruene_techmeetsproblems-openinnovation-techtalents-activity-7501519713097699328-ibGa', titleDe: 'AI in Software Development – From Euphoria to Reality', titleEn: 'AI in Software Development – From Euphoria to Reality', summaryDe: 'Ein Vortrag und Austausch über KI in der Softwareentwicklung.', summaryEn: 'A talk and discussion about AI in software development.' },
+    recap: { images: [recapImage(2, 1365, 2048), recapImage(3), recapImage(4)], aftermovie: 'https://de.linkedin.com/posts/niklas-bruene_techmeetsproblems-openinnovation-techtalents-activity-7501519713097699328-ibGa', titleDe: 'AI in Software Development – From Euphoria to Reality', titleEn: 'AI in Software Development – From Euphoria to Reality', summaryDe: 'Ein Vortrag und Austausch über KI in der Softwareentwicklung.', summaryEn: 'A talk and discussion about AI in software development.' },
     status: 'past',
     titleDe: 'AI in Software Development',
     titleEn: 'AI in Software Development',
@@ -134,7 +165,6 @@ export const EVENTS: SiteEvent[] = [
     language: 'EN',
     image: ASSETS.event.roomAlternative,
     registrationStatus: 'closed',
-    registrationUrl: 'https://forms.gle/X49w7RSGtuF3Ay4q8',
     descriptionDe:
       'Einblicke in den Aufbau eines KI-Startups, den Einsatz von KI in industriellen Workflows und Entrepreneurship. Dazu gibt es eine offene Fragerunde. Im Anschluss ist Zeit für kostenlose Getränke und lockeren Austausch.',
     descriptionEn:
@@ -165,8 +195,11 @@ export const EVENTS: SiteEvent[] = [
 
 const byDateAscending = (a: SiteEvent, b: SiteEvent) => a.date.localeCompare(b.date);
 
+// Event dates refer to local calendar days in Siegen.
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+
 export const UPCOMING_EVENTS = EVENTS
-  .filter((event) => event.status === 'upcoming')
+  .filter((event) => event.status === 'upcoming' && event.date >= today)
   .sort(byDateAscending);
 
 export const PAST_EVENTS = EVENTS

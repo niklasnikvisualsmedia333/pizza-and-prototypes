@@ -12,7 +12,6 @@ export type CommunityContent = {
   freeEyebrow: string;
   freeText: string;
   eventEyebrow: string;
-  eventPastLabel: string;
   eventUpcomingLabel: string;
   eventClosedLabel: string;
   eventOpenLabel: string;
@@ -22,7 +21,6 @@ export type CommunityContent = {
   eventRegisterCta: string;
   eventRegistrationDirectNote: string;
   eventTypeFallback: string;
-  eventFallbackText: string;
   eventCta: string;
   recapEyebrow: string;
   recapTitle: string;
@@ -77,7 +75,6 @@ export const communityContent: Record<Lang, CommunityContent> = {
     freeEyebrow: 'Kostenlos für dich',
     freeText: 'Der Community-Beitritt und die Teilnahme an unseren Community-Events sind kostenlos. Möglich machen das unsere Partner und Sponsoren.',
     eventEyebrow: 'Neueste Veranstaltung',
-    eventPastLabel: 'Abgeschlossen',
     eventUpcomingLabel: 'Nächstes Event',
     eventClosedLabel: 'Anmeldung geschlossen',
     eventOpenLabel: 'Anmeldung erforderlich',
@@ -88,7 +85,6 @@ export const communityContent: Record<Lang, CommunityContent> = {
     eventRegistrationDirectNote:
       'Für dieses Event ist eine separate Anmeldung erforderlich. Du kannst dich direkt anmelden und zusätzlich der Community beitreten, um Updates zu zukünftigen Events und Projekten zu erhalten.',
     eventTypeFallback: 'Community-Format',
-    eventFallbackText: 'Das nächste Format ist in Vorbereitung. Über die Community erfährst du zuerst davon.',
     eventCta: 'Community beitreten',
     recapEyebrow: 'Rückblick',
     recapTitle: 'Rückblick auf das erste Event',
@@ -187,7 +183,6 @@ export const communityContent: Record<Lang, CommunityContent> = {
     freeEyebrow: 'Free for community members',
     freeText: 'Joining the community and attending our community events is free. Our partners and sponsors make this possible.',
     eventEyebrow: 'Latest event',
-    eventPastLabel: 'Completed',
     eventUpcomingLabel: 'Upcoming event',
     eventClosedLabel: 'Registration closed',
     eventOpenLabel: 'Registration required',
@@ -198,7 +193,6 @@ export const communityContent: Record<Lang, CommunityContent> = {
     eventRegistrationDirectNote:
       'Separate registration is required for this event. You can register directly and also join the community for updates on future events and projects.',
     eventTypeFallback: 'Community format',
-    eventFallbackText: 'The next format is in preparation. Community members will hear about it first.',
     eventCta: 'Join the community',
     recapEyebrow: 'Recap',
     recapTitle: 'A look back at our first event',
