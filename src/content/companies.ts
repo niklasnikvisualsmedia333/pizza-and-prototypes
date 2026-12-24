@@ -143,7 +143,7 @@ export const companiesContent: Record<Lang, CompaniesContent> = {
     ],
     communityProfileEyebrow: 'Die Community',
     communityProfileTitle: 'Technische Studierende und junge Berufstätige.',
-    communityProfileFacts: ['Über 180 Mitglieder', 'Rund 80 % Studierende', 'Informatik, Technik und Design'],
+    communityProfileFacts: ['Über 200 Mitglieder', 'Rund 80 % Studierende', 'Informatik, Technik und Design'],
     communityProfileText:
       'Die Community vereint unter anderem Menschen aus Informatik, Ingenieurwesen und HCI/UX. Dazu kommen Perspektiven aus Business, Data und KI.',
     proofEyebrow: 'Unser erstes Event',
@@ -280,7 +280,7 @@ export const companiesContent: Record<Lang, CompaniesContent> = {
     ],
     communityProfileEyebrow: 'The community',
     communityProfileTitle: 'Technical students and young professionals.',
-    communityProfileFacts: ['More than 180 members', 'Around 80% students', 'Computing, engineering and design'],
+    communityProfileFacts: ['More than 200 members', 'Around 80% students', 'Computing, engineering and design'],
     communityProfileText:
       'The community brings together people from computer science, engineering and HCI/UX, alongside perspectives from business, data and AI.',
     proofEyebrow: 'Our first event',
